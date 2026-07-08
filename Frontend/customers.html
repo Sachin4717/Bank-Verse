@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger & Vault — Customers</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand__mark"></div>
+      <div>
+        <div class="brand__name">Ledger&nbsp;&amp;&nbsp;Vault</div>
+        <div class="brand__tag">Bank Management</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="nav__link" href="index.html"><span class="nav__icon">◆</span> Dashboard</a>
+      <a class="nav__link active" href="customers.html"><span class="nav__icon">◆</span> Customers</a>
+      <a class="nav__link" href="accounts.html"><span class="nav__icon">◆</span> Accounts</a>
+      <a class="nav__link" href="transactions.html"><span class="nav__icon">◆</span> Transactions</a>
+    </nav>
+    <div class="sidebar__footer">Connected to<br><span class="mono" id="api-base-label">API</span></div>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <div class="page-eyebrow">Registry</div>
+        <h1 class="page-title">Customers</h1>
+        <div class="page-sub">Every individual holding an account on the books.</div>
+      </div>
+      <button class="btn btn--primary" id="btn-new-customer">+ New Customer</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <div class="search-bar" style="flex:1; max-width:340px;">
+          <input class="input" id="search-input" placeholder="Search by name, email or phone…">
+        </div>
+        <span class="text-muted mono" id="result-count" style="font-size:12.5px;"></span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Customer ID</th>
+            <th>Joined</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="customers-body">
+          <tr><td colspan="6" class="text-muted">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- Create / Edit Modal -->
+<div class="modal-overlay" id="customer-modal">
+  <div class="modal">
+    <div class="modal__head">
+      <div class="modal__title" id="customer-modal-title">New Customer</div>
+      <button class="modal__close" id="customer-modal-close">&times;</button>
+    </div>
+    <form id="customer-form">
+      <div class="modal__body">
+        <input type="hidden" id="customer-id">
+        <div class="field">
+          <label for="cust-fullname">Full Name</label>
+          <input class="input" id="cust-fullname" required placeholder="e.g. Ananya Sharma">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cust-email">Email</label>
+            <input class="input" id="cust-email" type="email" required placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label for="cust-phone">Phone</label>
+            <input class="input" id="cust-phone" required placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cust-address">Address</label>
+          <input class="input" id="cust-address" placeholder="Street, City, State">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cust-dob">Date of Birth</label>
+            <input class="input" id="cust-dob" type="date">
+          </div>
+          <div class="field">
+            <label for="cust-nid">National ID</label>
+            <input class="input" id="cust-nid" placeholder="Aadhaar / PAN / etc.">
+          </div>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--ghost" id="customer-cancel">Cancel</button>
+        <button type="submit" class="btn btn--primary" id="customer-save">Save Customer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="delete-modal">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal__head">
+      <div class="modal__title">Remove Customer</div>
+      <button class="modal__close" id="delete-modal-close">&times;</button>
+    </div>
+    <div class="modal__body">
+      <p id="delete-modal-text">Are you sure you want to remove this customer? This cannot be undone.</p>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" id="delete-cancel">Cancel</button>
+      <button class="btn btn--danger" id="delete-confirm">Remove</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/customers.js"></script>
+</body>
+</html>

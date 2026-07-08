@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger & Vault — Transactions</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand__mark"></div>
+      <div>
+        <div class="brand__name">Ledger&nbsp;&amp;&nbsp;Vault</div>
+        <div class="brand__tag">Bank Management</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="nav__link" href="index.html"><span class="nav__icon">◆</span> Dashboard</a>
+      <a class="nav__link" href="customers.html"><span class="nav__icon">◆</span> Customers</a>
+      <a class="nav__link" href="accounts.html"><span class="nav__icon">◆</span> Accounts</a>
+      <a class="nav__link active" href="transactions.html"><span class="nav__icon">◆</span> Transactions</a>
+    </nav>
+    <div class="sidebar__footer">Connected to<br><span class="mono" id="api-base-label">API</span></div>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <div class="page-eyebrow">Audit Trail</div>
+        <h1 class="page-title">Transaction Ledger</h1>
+        <div class="page-sub">A permanent, append-only record of every deposit, withdrawal and transfer.</div>
+      </div>
+      <a href="accounts.html" class="btn btn--primary">+ Move Funds</a>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <div class="search-bar" style="flex:1; max-width:320px;">
+          <select class="input" id="filter-type">
+            <option value="">All types</option>
+            <option value="Deposit">Deposit</option>
+            <option value="Withdraw">Withdraw</option>
+            <option value="TransferIn">Transfer In</option>
+            <option value="TransferOut">Transfer Out</option>
+          </select>
+        </div>
+        <span class="text-muted mono" id="result-count" style="font-size:12.5px;"></span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Account No.</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th class="text-right">Amount</th>
+            <th class="text-right">Balance After</th>
+          </tr>
+        </thead>
+        <tbody id="tx-body">
+          <tr><td colspan="6" class="text-muted">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+document.getElementById("api-base-label").textContent = API_BASE.replace("/api", "");
+
+let allTx = [];
+let accMap = {};
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str ?? "";
+  return div.innerHTML;
+}
+
+function renderTx(list) {
+  const body = document.getElementById("tx-body");
+  document.getElementById("result-count").textContent = `${list.length} entr${list.length === 1 ? "y" : "ies"}`;
+
+  if (list.length === 0) {
+    body.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="empty-state__title">No transactions recorded</div>Deposits, withdrawals and transfers will appear here.</div></td></tr>`;
+    return;
+  }
+
+  body.innerHTML = list.map(t => {
+    const isCredit = t.type === "Deposit" || t.type === "TransferIn";
+    return `
+    <tr>
+      <td class="text-muted">${formatDate(t.date)}</td>
+      <td class="mono">${escapeHtml(accMap[t.accountId] || t.accountId)}</td>
+      <td>${t.type}</td>
+      <td class="text-muted">${escapeHtml(t.description || "—")}</td>
+      <td class="text-right mono ${isCredit ? "amount--credit" : "amount--debit"}">${isCredit ? "+" : "−"}${formatCurrency(t.amount)}</td>
+      <td class="text-right mono">${formatCurrency(t.balanceAfter)}</td>
+    </tr>`;
+  }).join("");
+}
+
+document.getElementById("filter-type").addEventListener("change", (e) => {
+  const val = e.target.value;
+  renderTx(val ? allTx.filter(t => t.type === val) : allTx);
+});
+
+async function loadTransactions() {
+  try {
+    const [tx, accounts] = await Promise.all([Api.getTransactions(), Api.getAccounts()]);
+    allTx = tx;
+    accMap = Object.fromEntries(accounts.map(a => [a.id, a.accountNumber]));
+    renderTx(allTx);
+  } catch (err) {
+    showToast(`Could not load transactions: ${err.message}`, "error");
+  }
+}
+
+loadTransactions();
+</script>
+</body>
+</html>

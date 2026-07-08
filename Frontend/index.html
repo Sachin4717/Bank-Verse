@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger & Vault — Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand__mark"></div>
+      <div>
+        <div class="brand__name">Ledger&nbsp;&amp;&nbsp;Vault</div>
+        <div class="brand__tag">Bank Management</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="nav__link active" href="index.html"><span class="nav__icon">◆</span> Dashboard</a>
+      <a class="nav__link" href="customers.html"><span class="nav__icon">◆</span> Customers</a>
+      <a class="nav__link" href="accounts.html"><span class="nav__icon">◆</span> Accounts</a>
+      <a class="nav__link" href="transactions.html"><span class="nav__icon">◆</span> Transactions</a>
+    </nav>
+    <div class="sidebar__footer">
+      Connected to<br>
+      <span class="mono" id="api-base-label">API</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <div class="page-eyebrow">Overview</div>
+        <h1 class="page-title">The Vault Floor</h1>
+        <div class="page-sub">A running tally of customers, accounts and balances on the books.</div>
+      </div>
+      <a href="accounts.html" class="btn btn--primary">+ New Account</a>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-card__label">Total Customers</div>
+        <div class="stat-card__value" id="stat-customers">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">Total Accounts</div>
+        <div class="stat-card__value" id="stat-accounts">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">Total Holdings</div>
+        <div class="stat-card__value" id="stat-balance">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">Transactions Logged</div>
+        <div class="stat-card__value" id="stat-transactions">—</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <div class="panel__title">Recent Transactions</div>
+        <a href="transactions.html" class="btn btn--ghost btn--sm">View Ledger</a>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Account No.</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th class="text-right">Amount</th>
+            <th class="text-right">Balance After</th>
+          </tr>
+        </thead>
+        <tbody id="recent-tx-body">
+          <tr><td colspan="6" class="text-muted">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <div class="panel__title">Recently Opened Accounts</div>
+        <a href="accounts.html" class="btn btn--ghost btn--sm">View All</a>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Account No.</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th class="text-right">Balance</th>
+            <th class="text-right">Opened</th>
+          </tr>
+        </thead>
+        <tbody id="recent-acc-body">
+          <tr><td colspan="5" class="text-muted">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+document.getElementById("api-base-label").textContent = API_BASE.replace("/api","");
+
+async function loadDashboard() {
+  try {
+    const [customers, accounts, transactions] = await Promise.all([
+      Api.getCustomers(), Api.getAccounts(), Api.getTransactions()
+    ]);
+
+    document.getElementById("stat-customers").textContent = customers.length;
+    document.getElementById("stat-accounts").textContent = accounts.length;
+    document.getElementById("stat-transactions").textContent = transactions.length;
+
+    const totalBalance = accounts.reduce((sum, a) => sum + (a.balance || 0), 0);
+    document.getElementById("stat-balance").textContent = formatCurrency(totalBalance);
+
+    const txBody = document.getElementById("recent-tx-body");
+    const recentTx = transactions.slice(0, 6);
+    if (recentTx.length === 0) {
+      txBody.innerHTML = `<tr><td colspan="6" class="text-muted">No transactions yet.</td></tr>`;
+    } else {
+      const accMap = Object.fromEntries(accounts.map(a => [a.id, a.accountNumber]));
+      txBody.innerHTML = recentTx.map(t => `
+        <tr>
+          <td class="text-muted">${formatDate(t.date)}</td>
+          <td class="mono">${accMap[t.accountId] || t.accountId}</td>
+          <td>${t.type}</td>
+          <td class="text-muted">${t.description || "—"}</td>
+          <td class="text-right mono ${t.type.includes('In') || t.type === 'Deposit' ? 'amount--credit' : 'amount--debit'}">
+            ${t.type.includes('In') || t.type === 'Deposit' ? '+' : '−'}${formatCurrency(t.amount)}
+          </td>
+          <td class="text-right mono">${formatCurrency(t.balanceAfter)}</td>
+        </tr>
+      `).join("");
+    }
+
+    const accBody = document.getElementById("recent-acc-body");
+    const recentAcc = [...accounts].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 6);
+    if (recentAcc.length === 0) {
+      accBody.innerHTML = `<tr><td colspan="5" class="text-muted">No accounts yet.</td></tr>`;
+    } else {
+      accBody.innerHTML = recentAcc.map(a => `
+        <tr>
+          <td class="mono">${a.accountNumber}</td>
+          <td><span class="badge badge--${a.accountType.toLowerCase()}">${a.accountType}</span></td>
+          <td><span class="badge badge--${a.status.toLowerCase()}">${a.status}</span></td>
+          <td class="text-right mono">${formatCurrency(a.balance)}</td>
+          <td class="text-right text-muted">${formatDate(a.createdAt)}</td>
+        </tr>
+      `).join("");
+    }
+  } catch (err) {
+    showToast(`Could not load dashboard: ${err.message}`, "error");
+  }
+}
+
+loadDashboard();
+</script>
+</body>
+</html>
