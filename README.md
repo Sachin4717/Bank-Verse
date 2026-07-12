@@ -1,18 +1,3 @@
-# Ledger & Vault --- Bank Management System
-
-```{=html}
-<p align="center">
-```
-`<b>`{=html}A modern Bank Management System built with ASP.NET Core 8,
-MongoDB and Vanilla JavaScript.`</b>`{=html}`<br>`{=html} Manage
-customers, accounts and transactions with a secure, ledger-based
-workflow.
-```{=html}
-</p>
-```
-
-------------------------------------------------------------------------
-
 ## Overview
 
 Ledger & Vault is a full-stack CRUD banking application demonstrating
