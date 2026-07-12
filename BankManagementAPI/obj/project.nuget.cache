@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "Eaiv2yHC9qM=",
+  "dgSpecHash": "McC/+D5TQ68=",
   "success": true,
-  "projectFilePath": "D:\\Projects\\BankManagementSystem\\BankManagementSystem\\bankmanagementapi\\BankManagementAPI.csproj",
+  "projectFilePath": "D:\\Projects\\BankManagementSystem\\BankManagementSystem\\BankManagementAPI\\BankManagementAPI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\sachi\\.nuget\\packages\\awssdk.core\\3.7.100.14\\awssdk.core.3.7.100.14.nupkg.sha512",
     "C:\\Users\\sachi\\.nuget\\packages\\awssdk.securitytoken\\3.7.100.14\\awssdk.securitytoken.3.7.100.14.nupkg.sha512",

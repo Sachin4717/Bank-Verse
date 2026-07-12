@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Projects\\BankManagementSystem\\BankManagementSystem\\bankmanagementapi\\BankManagementAPI.csproj": {}
+    "D:\\Projects\\BankManagementSystem\\BankManagementSystem\\BankManagementAPI\\BankManagementAPI.csproj": {}
   },
   "projects": {
-    "D:\\Projects\\BankManagementSystem\\BankManagementSystem\\bankmanagementapi\\BankManagementAPI.csproj": {
+    "D:\\Projects\\BankManagementSystem\\BankManagementSystem\\BankManagementAPI\\BankManagementAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Projects\\BankManagementSystem\\BankManagementSystem\\bankmanagementapi\\BankManagementAPI.csproj",
+        "projectUniqueName": "D:\\Projects\\BankManagementSystem\\BankManagementSystem\\BankManagementAPI\\BankManagementAPI.csproj",
         "projectName": "BankManagementAPI",
-        "projectPath": "D:\\Projects\\BankManagementSystem\\BankManagementSystem\\bankmanagementapi\\BankManagementAPI.csproj",
+        "projectPath": "D:\\Projects\\BankManagementSystem\\BankManagementSystem\\BankManagementAPI\\BankManagementAPI.csproj",
         "packagesPath": "C:\\Users\\sachi\\.nuget\\packages\\",
-        "outputPath": "D:\\Projects\\BankManagementSystem\\BankManagementSystem\\bankmanagementapi\\obj\\",
+        "outputPath": "D:\\Projects\\BankManagementSystem\\BankManagementSystem\\BankManagementAPI\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\sachi\\AppData\\Roaming\\NuGet\\NuGet.Config"

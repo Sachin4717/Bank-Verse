@@ -46,3 +46,4 @@ D:\Projects\BankManagementSystem\BankManagementSystem\BankManagementAPI\obj\Debu
 D:\Projects\BankManagementSystem\BankManagementSystem\BankManagementAPI\obj\Debug\net8.0\BankManagementAPI.pdb
 D:\Projects\BankManagementSystem\BankManagementSystem\BankManagementAPI\obj\Debug\net8.0\BankManagementAPI.genruntimeconfig.cache
 D:\Projects\BankManagementSystem\BankManagementSystem\BankManagementAPI\obj\Debug\net8.0\ref\BankManagementAPI.dll
+D:\Projects\BankManagementSystem\BankManagementSystem\bankmanagementapi\obj\Debug\net8.0\BankManagementAPI.sourcelink.json
